@@ -146,7 +146,7 @@ certutil -addstore -f TrustedPeople NovelGenerator_TemporaryKey.pfx
 在设备上编排世界设定、大纲、章节及导出。
 
 - [贡献指南](CONTRIBUTING.md)
-- [MobileCore 开放 API 与客户端指南](https://github.com/WindowsPhoneBase/MobileCore-Docs-Public)
+- [MobileCore 开放 API 与客户端指南](https://github.com/WPBase-MobileCore/MobileCore-Docs-Public)
 
 ## 许可证
 
