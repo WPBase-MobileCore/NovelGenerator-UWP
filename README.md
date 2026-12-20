@@ -140,3 +140,10 @@ certutil -addstore -f TrustedPeople NovelGenerator_TemporaryKey.pfx
 - [ ] 风格预设编辑 UI
 - [ ] OOBE 流程
 - [x] 错误重试（ApiClient 指数退避）+ 进度持久化（断点续跑）
+
+## 维护与开发者资料
+
+在设备上编排世界设定、大纲、章节及导出。
+
+- [贡献指南](CONTRIBUTING.md)
+- [MobileCore 开放 API 与客户端指南](https://github.com/WindowsPhoneBase/MobileCore-Docs-Public)
