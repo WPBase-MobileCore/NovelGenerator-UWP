@@ -1,0 +1,23 @@
+name: Protected UWP release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: WPBase-MobileCore/.github/.github/workflows/uwp-release.yml@36327ee26902137ad9198056e95c49dede39d95e
+    with:
+      project: NovelGenerator.csproj
+      architectures: '["ARM", "ARM64", "x86", "x64"]'
+      expected-min-version: 10.0.10240.0
+      architecture-min-versions: '{"ARM64":"10.0.16299.0"}'
+      publisher: CN=Default
+      artifact-name: novel-generator
+      target-sdk: 10.0.22621.0
+    secrets:
+      UWP_PFX_BASE64: ${{ secrets.UWP_PFX_BASE64 }}
+      UWP_PFX_PASSWORD: ${{ secrets.UWP_PFX_PASSWORD }}
