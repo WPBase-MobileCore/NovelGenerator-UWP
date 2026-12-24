@@ -1,6 +1,10 @@
 # 小说生成器 (Novel Generator)
 
+[![CI](https://github.com/WPBase-MobileCore/NovelGenerator-UWP/actions/workflows/ci.yml/badge.svg)](https://github.com/WPBase-MobileCore/NovelGenerator-UWP/actions/workflows/ci.yml)
+
 基于 LLM 的 **流水线式** 小说生成 UWP 应用。状态机驱动：用户提示词 + Genre → 世界设定 → 故事骨架 → 用户审查 → 分章生成 → AI 审查润色 → 用户审查 → 合并提交 → 导出 EPUB/TXT。
+
+当前清单版本为 1.0.6.1，发行记录见 [GitHub Releases](https://github.com/WPBase-MobileCore/NovelGenerator-UWP/releases)。清单基础最低系统为 Windows 10 `10.0.10240.0`；ARM64 工程条件最低为 `10.0.16299.0`，工程声明 ARM、ARM64、x86、x64。
 
 ## 流水线一览
 
@@ -88,6 +92,12 @@ Novel Generator/
 6. 跳到"③ 故事骨架"页 → AI 自动生成 → 点"继续"
 7. 跳到"Gate #1"页 → 接受 / 重做 / 驳回
 
+## 自动验证
+
+GitHub Actions 使用组织共享 UWP 工作流，对 ARM、ARM64、x86、x64 生成无签名 Release 包，并检查最低系统版本和包架构。仓库目前没有独立自动化测试项目，因此 CI 不声称覆盖生成质量、API 凭据配置、导出交互或设备行为。涉及这些路径的改动需按下述手动流程验证并记录结果。
+
+手动冒烟：用专用测试账号和合成小说数据依次验证世界设定、故事骨架、Gate #1、分章生成和 EPUB/TXT 导出。不要把 API Key、真实小说内容或测试证书放入日志与 PR。
+
 ## 打包发布
 
 ### 方式 A：Visual Studio 向导（推荐）
@@ -146,6 +156,8 @@ certutil -addstore -f TrustedPeople NovelGenerator_TemporaryKey.pfx
 在设备上编排世界设定、大纲、章节及导出。
 
 - [贡献指南](CONTRIBUTING.md)
+- [安全报告](SECURITY.md)
+- [变更日志](CHANGELOG.md)
 - [MobileCore 开放 API 与客户端指南](https://github.com/WPBase-MobileCore/MobileCore-Docs-Public)
 
 ## 许可证

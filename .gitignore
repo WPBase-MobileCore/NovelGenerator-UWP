@@ -122,3 +122,10 @@ desktop.ini
 /store-export/
 
 /wdp/
+
+# Local editor state and test caches
+Thumbs.db
+desktop.ini
+.DS_Store
+*.local.json
+.pytest_cache/
