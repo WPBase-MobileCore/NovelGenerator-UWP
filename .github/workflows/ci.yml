@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uwp:
+    uses: WPBase-MobileCore/.github/workflows/uwp-ci.yml@8420e713c0a908dfc9073fcc154b175d22978868
+    with:
+      project: NovelGenerator.csproj
+      expected-min-version: 10.0.10240.0
+      architectures: '["ARM", "ARM64", "x86", "x64"]'
+      architecture-min-versions: '{"ARM64":"10.0.16299.0"}'
+      target-sdk: 10.0.22621.0
+      artifact-name: novel-generator
